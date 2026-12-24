@@ -1,0 +1,48 @@
+#!/bin/bash
+# Commands for key bindings and scripts: anrox-ctl <menu|settings|power|calendar|crt|lock|files|volume|screenshot|remote|restart-shell>
+root=${ANROX_ROOT:-$(dirname "$(dirname "$(readlink -f "$0")")")}
+shell() { qs -p "$root/shell" ipc call shell "$@"; }
+
+case "$1" in
+menu | settings | power | calendar | crt) shell "$1" ;;
+lock)
+    exec swaylock -f -c 050000 --font "Terminus (TTF)" --font-size 20 --indicator-radius 150 --indicator-thickness 14 --indicator-idle-visible \
+        --ring-color 620505 --inside-color 00000000 --line-color 050000 --separator-color 050000 --text-color f05a5a \
+        --key-hl-color f05a5a --bs-hl-color ffb000 --ring-ver-color ffb000 --inside-ver-color 050000c0 --text-ver-color ffb000 \
+        --ring-wrong-color ff3b3b --inside-wrong-color 620505c0 --text-wrong-color ffffff --line-ver-color 050000 \
+        --line-wrong-color 050000 --ring-clear-color 9e0000 --inside-clear-color 050000c0 --text-clear-color f05a5a \
+        -i "$root/shell/assets/logo-lock.png" -s center
+    ;;
+files) exec xdg-open "$HOME" ;;
+volume)
+    if [ "$2" = mute ]; then wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+    else wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ "$2"; fi
+    ;;
+screenshot)
+    dir="$(xdg-user-dir PICTURES 2>/dev/null || echo "$HOME")"
+    file="$dir/anrox-$(date +%Y%m%d-%H%M%S).png"
+    if [ "$2" = area ]; then
+        area=$(slurp -b 05000080 -c f05a5aff) || exit 0
+        grim -g "$area" "$file"
+    else grim "$file"; fi
+    wl-copy --type image/png <"$file"
+    notify-send -a "ANROX OS" "Снимок экрана сохранён" "$file"
+    ;;
+remote)
+    # remote on|off|status: start remote access (VNC) with the computer, before anyone logs in. "off" does not cut a running session.
+    unit=anrox-vnc.service
+    export XDG_RUNTIME_DIR=/run/user/$(id -u)      # the remote session has its own one, without systemd
+    unset DBUS_SESSION_BUS_ADDRESS
+    systemctl --user cat $unit >/dev/null 2>&1 || { echo none; exit 1; }
+    case "$2" in
+    on) loginctl enable-linger && systemctl --user enable --now --no-block $unit ;;
+    off) systemctl --user disable $unit ;;
+    esac >&2
+    if systemctl --user is-enabled --quiet $unit && [ -e "/var/lib/systemd/linger/$(id -un)" ]; then echo on; else echo off; fi
+    ;;
+restart-shell)
+    touch "$XDG_RUNTIME_DIR/anrox-restart"
+    qs -p "$root/shell" kill
+    ;;
+*) sed -n 2p "$0" | cut -c3-; exit 1 ;;
+esac

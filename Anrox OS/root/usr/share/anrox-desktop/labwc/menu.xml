@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_menu>
+  <menu id="client-menu">
+    <item label="Свернуть"><action name="Iconify"/></item>
+    <item label="Развернуть / восстановить"><action name="ToggleMaximize"/></item>
+    <item label="Во весь экран"><action name="ToggleFullscreen"/></item>
+    <item label="Поверх всех окон"><action name="ToggleAlwaysOnTop"/></item>
+    <menu id="client-send-to" label="Отправить в сектор">
+      <item label="Сектор 1"><action name="SendToDesktop" to="1" follow="no"/></item>
+      <item label="Сектор 2"><action name="SendToDesktop" to="2" follow="no"/></item>
+      <item label="Сектор 3"><action name="SendToDesktop" to="3" follow="no"/></item>
+      <item label="Сектор 4"><action name="SendToDesktop" to="4" follow="no"/></item>
+    </menu>
+    <separator/>
+    <item label="Закрыть"><action name="Close"/></item>
+  </menu>
+  <menu id="root-menu" label="ANROX OS">
+    <item label="Меню"><action name="Execute" command="anrox-ctl menu"/></item>
+    <item label="Терминал"><action name="Execute" command="anrox-term"/></item>
+    <item label="Перезапустить оболочку"><action name="Execute" command="anrox-ctl restart-shell"/></item>
+    <separator/>
+    <item label="Выйти из сеанса"><action name="Exit"/></item>
+  </menu>
+</openbox_menu>

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=ANROX OS
+Comment=Красно-чёрный рабочий стол старого терминала
+Exec=anrox-session
+TryExec=labwc
+Type=Application
+DesktopNames=Anrox;wlroots

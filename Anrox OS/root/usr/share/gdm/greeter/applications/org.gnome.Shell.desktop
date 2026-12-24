@@ -1,0 +1,13 @@
+# ANROX OS look of the login screen: this folder is searched only by the greeter, so GNOME sessions keep the stock file
+[Desktop Entry]
+Type=Application
+Name=GNOME Shell
+Exec=/usr/bin/env G_RESOURCE_OVERLAYS=/org/gnome/shell/theme=/usr/share/anrox-desktop/gdm/theme /usr/bin/gnome-shell
+Categories=GNOME;GTK;Core;
+OnlyShowIn=GNOME;
+NoDisplay=true
+X-GNOME-Autostart-Phase=DisplayServer
+X-GNOME-Provides=panel;windowmanager;
+X-GNOME-Autostart-Notify=true
+X-GNOME-AutoRestart=false
+X-GNOME-HiddenUnderSystemd=true

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Anrox
+Comment=ANROX OS: red phosphor on black
+
+[X-GNOME-Metatheme]
+GtkTheme=Anrox
+CursorTheme=Anrox

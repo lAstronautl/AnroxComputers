@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Параметры ANROX OS
+Comment=Эффект монитора, звуки, рабочий стол
+Exec=anrox-ctl settings
+Icon=anrox-desktop
+Categories=Settings;
+OnlyShowIn=Anrox;

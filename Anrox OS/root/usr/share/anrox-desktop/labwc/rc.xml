@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<labwc_config>
+  <core>
+    <decoration>server</decoration>
+    <gap>0</gap>
+  </core>
+  <placement><policy>cascade</policy></placement>
+  <theme>
+    <name>Anrox</name>
+    <icon>Papirus</icon>
+    <cornerRadius>0</cornerRadius>
+    <keepBorder>yes</keepBorder>
+    <dropShadows>no</dropShadows>
+    <titlebar>
+      <layout>icon:iconify,max,close</layout>
+      <showTitle>yes</showTitle>
+    </titlebar>
+    <font place="ActiveWindow"><name>Terminus (TTF)</name><size>12</size><weight>bold</weight></font>
+    <font place="InactiveWindow"><name>Terminus (TTF)</name><size>12</size></font>
+    <font place="MenuItem"><name>Terminus (TTF)</name><size>12</size></font>
+    <font place="MenuHeader"><name>Terminus (TTF)</name><size>12</size></font>
+    <font place="OnScreenDisplay"><name>Terminus (TTF)</name><size>12</size></font>
+  </theme>
+  <windowSwitcher show="yes" preview="yes" outlines="yes">
+    <fields>
+      <field content="desktop_entry_name" width="30%"/>
+      <field content="title" width="70%"/>
+    </fields>
+  </windowSwitcher>
+  <resistance><screenEdgeStrength>16</screenEdgeStrength></resistance>
+  <desktops number="4">
+    <popupTime>700</popupTime>
+    <prefix>СЕКТОР</prefix>
+  </desktops>
+  <focus><followMouse>no</followMouse><raiseOnFocus>no</raiseOnFocus></focus>
+  <snapping><range>4</range><topMaximize>yes</topMaximize></snapping>
+
+  <keyboard>
+    <repeatRate>28</repeatRate>
+    <repeatDelay>400</repeatDelay>
+    <keybind key="Super_L" onRelease="yes"><action name="Execute" command="anrox-ctl menu"/></keybind>
+    <keybind key="A-F1"><action name="Execute" command="anrox-ctl menu"/></keybind>
+    <keybind key="W-r"><action name="Execute" command="anrox-ctl menu"/></keybind>
+    <keybind key="W-t"><action name="Execute" command="anrox-term"/></keybind>
+    <keybind key="C-A-t"><action name="Execute" command="anrox-term"/></keybind>
+    <keybind key="W-e"><action name="Execute" command="anrox-ctl files"/></keybind>
+    <keybind key="W-i"><action name="Execute" command="anrox-ctl settings"/></keybind>
+    <keybind key="W-l"><action name="Execute" command="anrox-ctl lock"/></keybind>
+    <keybind key="C-A-Delete"><action name="Execute" command="anrox-ctl power"/></keybind>
+    <keybind key="W-F12"><action name="Execute" command="anrox-ctl crt"/></keybind>
+
+    <keybind key="A-Tab"><action name="NextWindow"/></keybind>
+    <keybind key="A-S-Tab"><action name="PreviousWindow"/></keybind>
+    <keybind key="A-F4"><action name="Close"/></keybind>
+    <keybind key="W-q"><action name="Close"/></keybind>
+    <keybind key="W-n"><action name="Iconify"/></keybind>
+    <keybind key="W-f"><action name="ToggleFullscreen"/></keybind>
+    <keybind key="A-Space"><action name="ShowMenu" menu="client-menu"/></keybind>
+    <keybind key="W-Up"><action name="ToggleMaximize"/></keybind>
+    <keybind key="W-Down"><action name="UnSnap"/><action name="UnMaximize"/></keybind>
+    <keybind key="W-Left"><action name="SnapToEdge" direction="left"/></keybind>
+    <keybind key="W-Right"><action name="SnapToEdge" direction="right"/></keybind>
+    <keybind key="W-1"><action name="GoToDesktop" to="1"/></keybind>
+    <keybind key="W-2"><action name="GoToDesktop" to="2"/></keybind>
+    <keybind key="W-3"><action name="GoToDesktop" to="3"/></keybind>
+    <keybind key="W-4"><action name="GoToDesktop" to="4"/></keybind>
+    <keybind key="W-S-1"><action name="SendToDesktop" to="1" follow="no"/></keybind>
+    <keybind key="W-S-2"><action name="SendToDesktop" to="2" follow="no"/></keybind>
+    <keybind key="W-S-3"><action name="SendToDesktop" to="3" follow="no"/></keybind>
+    <keybind key="W-S-4"><action name="SendToDesktop" to="4" follow="no"/></keybind>
+
+    <keybind key="Print"><action name="Execute" command="anrox-ctl screenshot"/></keybind>
+    <keybind key="S-Print"><action name="Execute" command="anrox-ctl screenshot area"/></keybind>
+    <keybind key="XF86_AudioRaiseVolume"><action name="Execute" command="anrox-ctl volume 5%+"/></keybind>
+    <keybind key="XF86_AudioLowerVolume"><action name="Execute" command="anrox-ctl volume 5%-"/></keybind>
+    <keybind key="XF86_AudioMute"><action name="Execute" command="anrox-ctl volume mute"/></keybind>
+  </keyboard>
+
+  <mouse>
+    <doubleClickTime>400</doubleClickTime>
+    <default/>
+  </mouse>
+</labwc_config>

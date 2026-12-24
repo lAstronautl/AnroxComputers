@@ -1,0 +1,8 @@
+#!/bin/bash
+# Terminal in the look of the site's console. Arguments go to foot.
+root=${ANROX_ROOT:-$(dirname "$(dirname "$(readlink -f "$0")")")}
+if [ $# -eq 0 ]; then
+    exec foot -c "$root/foot/foot.ini" bash -c '"$1/bin/anrox-banner"; exec "${SHELL:-bash}"' anrox "$root"
+fi
+[ "$1" = -e ] && shift
+exec foot -c "$root/foot/foot.ini" "$@"

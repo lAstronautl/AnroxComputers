@@ -1,0 +1,118 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+@define-color theme_bg_color #0d0d0d;
+@define-color theme_fg_color #ff6b6b;
+@define-color theme_base_color #050000;
+@define-color theme_text_color #ff6b6b;
+@define-color theme_selected_bg_color #9e0000;
+@define-color theme_selected_fg_color #ffffff;
+@define-color insensitive_fg_color #6b3030;
+@define-color borders #620505;
+@define-color window_bg_color #0d0d0d;
+@define-color window_fg_color #ff6b6b;
+@define-color view_bg_color #050000;
+@define-color view_fg_color #ff6b6b;
+@define-color accent_color #f05a5a;
+@define-color accent_bg_color #9e0000;
+@define-color accent_fg_color #ffffff;
+@define-color headerbar_bg_color #1a0505;
+@define-color headerbar_fg_color #fff1f1;
+@define-color sidebar_bg_color #0d0d0d;
+@define-color sidebar_fg_color #ff6b6b;
+@define-color card_bg_color #140404;
+@define-color card_fg_color #ff6b6b;
+@define-color popover_bg_color #0d0d0d;
+@define-color popover_fg_color #ff6b6b;
+@define-color dialog_bg_color #0d0d0d;
+@define-color dialog_fg_color #ff6b6b;
+
+* {
+  font-family: "Terminus (TTF)", "Symbols Nerd Font Mono", monospace;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+window, .background, dialog, stack, box.sidebar, .navigation-sidebar, .sidebar, placessidebar { background-color: #0d0d0d; color: #ff6b6b; }
+.view, textview, textview text, iconview, treeview.view, list, listview, gridview, columnview { background-color: #050000; color: #ff6b6b; }
+
+headerbar, .titlebar {
+  background: #1a0505;
+  color: #fff1f1;
+  border-bottom: 2px solid #9e0000;
+}
+headerbar:backdrop, .titlebar:backdrop { background: #0d0d0d; color: #b45a5a; border-bottom-color: #3a1414; }
+
+button, .button {
+  background: #0d0d0d;
+  color: #ff6b6b;
+  border: 2px solid;
+  border-color: #9e0000 #240606 #240606 #9e0000;
+}
+button:hover { background: #620505; color: #ffffff; }
+button:active, button:checked { background: #2a0808; color: #ffffff; border-color: #240606 #9e0000 #9e0000 #240606; }
+button:disabled { color: #6b3030; border-color: #3a1414; }
+button.flat, headerbar button.titlebutton, windowcontrols button, tab button, spinbutton button { background: transparent; border-color: transparent; }
+button.suggested-action, button.destructive-action { background: #9e0000; color: #ffffff; }
+
+entry, spinbutton, searchbar entry {
+  background: #000000;
+  color: #fff1f1;
+  border: 2px solid;
+  border-color: #240606 #9e0000 #9e0000 #240606;
+  caret-color: #f05a5a;
+}
+entry:focus, entry:focus-within { border-color: #f05a5a; }
+
+selection, *:selected, row:selected, .view:selected, textview text selection, entry selection { background-color: #9e0000; color: #ffffff; }
+row:hover, .activatable:hover { background-color: #2a0808; }
+
+menu, .menu, .context-menu, popover, popover.background, popover contents, popover > contents, menubar, tooltip, tooltip.background { background-color: #0d0d0d; color: #ff6b6b; }
+menu, .context-menu, popover contents, popover > contents, tooltip { border: 2px solid #9e0000; }
+menuitem:hover, modelbutton:hover { background-color: #9e0000; color: #ffffff; }
+
+notebook, notebook > header, notebook > stack { background-color: #0d0d0d; border-color: #620505; }
+notebook > header tab { color: #b45a5a; }
+notebook > header tab:checked { color: #ffffff; background: #2a0808; box-shadow: inset 0 -3px #f05a5a; }
+
+check, radio { background: #000000; color: #ffb000; border: 2px solid #9e0000; }
+switch { background: #240606; border: 2px solid #620505; }
+switch:checked { background: #9e0000; }
+switch slider, scale slider { background: #f05a5a; border: 2px solid #620505; }
+trough { background: #240606; }
+highlight, progress { background: #d21e1e; border-color: #d21e1e; }
+
+scrollbar { background: #0d0d0d; }
+scrollbar slider { background: #9e0000; border: 1px solid #0d0d0d; }
+scrollbar slider:hover { background: #f05a5a; }
+separator { background: #3a1414; }
+link, button.link, *:link { color: #ffb000; }
+
+/* unfocused windows keep the palette instead of the stock greys */
+window:backdrop, .background:backdrop, dialog:backdrop, .sidebar:backdrop, placessidebar:backdrop, .navigation-sidebar:backdrop { background-color: #0d0d0d; color: #b45a5a; }
+.view:backdrop, textview text:backdrop, list:backdrop, listview:backdrop, gridview:backdrop, columnview:backdrop { background-color: #050000; color: #b45a5a; }
+button, button:hover, button:active, button:checked, button:disabled, button:backdrop, entry, headerbar, .titlebar { background-image: none; }
+button:backdrop, headerbar button:backdrop { background-color: #0d0d0d; color: #b45a5a; border-color: #620505 #240606 #240606 #620505; }
+button:disabled, button:disabled:backdrop, headerbar button:disabled { background-color: #0d0d0d; color: #6b3030; border-color: #3a1414 #1a0707 #1a0707 #3a1414; }
+button.flat:backdrop, button.flat:disabled { background-color: transparent; border-color: transparent; }
+
+decoration { border-radius: 0; box-shadow: 0 0 0 2px #9e0000; }
+decoration:backdrop { box-shadow: 0 0 0 2px #3a1414; }
+
+treeview.view:selected, treeview.view:selected:focus, treeview.view:selected:backdrop, iconview:selected, iconview:selected:backdrop, row:selected:backdrop { background-color: #9e0000; color: #ffffff; }
+treeview.view header button, treeview.view header button:backdrop { background: #1a0505; color: #fff1f1; border-width: 0 1px 1px 0; border-color: #620505; }
+.inline-toolbar, .inline-toolbar:backdrop, toolbar, toolbar:backdrop, actionbar > revealer > box, actionbar > revealer > box:backdrop { background: #0d0d0d; border-color: #620505; }
+.inline-toolbar button, .inline-toolbar toolbutton > button, .linked > button, .linked:not(.vertical) > button, .inline-toolbar toolbutton > button.flat { background: #0d0d0d; color: #ff6b6b; border: 2px solid; border-color: #9e0000 #240606 #240606 #9e0000; }
+.inline-toolbar button:backdrop, .inline-toolbar toolbutton > button:backdrop, .linked > button:backdrop, .linked:not(.vertical) > button:backdrop { background: #0d0d0d; color: #b45a5a; border-color: #620505 #240606 #240606 #620505; }
+.inline-toolbar button:disabled, .inline-toolbar toolbutton > button:disabled, .linked > button:disabled, .inline-toolbar toolbutton:not(.flat):disabled > button.flat, .inline-toolbar toolbutton > button.flat:disabled { background: #0d0d0d; color: #6b3030; border-color: #3a1414 #1a0707 #1a0707 #3a1414; }
+frame > border, scrolledwindow, scrolledwindow undershoot { border-color: #620505; }
+
+/* the stock theme paints these blue and grey with stronger selectors */
+check, radio, check:checked, radio:checked, check:indeterminate, radio:indeterminate, treeview.view check, treeview.view radio { background-image: none; background-color: #000000; border-color: #9e0000; color: #f05a5a; }
+progressbar > trough > progress, progressbar trough progress, scale > trough > highlight, scale trough highlight, levelbar trough > block.filled, levelbar block.filled, levelbar trough > block.filled.high, levelbar trough > block.filled.full { background-image: none; background-color: #d21e1e; border-color: #d21e1e; }
+levelbar trough > block.filled.low, levelbar block.low { background-color: #9e0000; border-color: #9e0000; }
+levelbar trough > block.empty, progressbar > trough, scale > trough { background-image: none; background-color: #240606; border-color: #240606; }
+scale > trough > slider, scale > trough > slider:hover, scale trough slider { background-image: none; background-color: #f05a5a; border-color: #620505; }
+spinbutton:not(.vertical), spinbutton:not(.vertical) > text, spinbutton.vertical, spinbutton.vertical > text, spinbutton entry { background-image: none; background-color: #000000; color: #fff1f1; }
+spinbutton:not(.vertical) > button, spinbutton.vertical > button { background-color: #0d0d0d; border-color: #240606; }

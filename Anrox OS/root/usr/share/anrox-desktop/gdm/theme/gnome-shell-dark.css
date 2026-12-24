@@ -1,0 +1,67 @@
+/* ANROX OS look of the GDM login screen. Stands in for the stock dark sheet through G_RESOURCE_OVERLAYS, only for the greeter.
+   The import is the sheet GNOME Shell itself brings, so sizes and layout always match the installed version. */
+@import url("resource:///org/gnome/shell/theme/gnome-shell-high-contrast.css");
+
+* { border-radius: 0 !important; color: #ff6b6b !important; text-shadow: none !important; }
+stage { font-family: "Terminus (TTF)", monospace !important; }
+
+#lockDialogGroup { background-color: #050000 !important; background-image: url("resource:///org/gnome/shell/theme/anrox-grid.png"); background-repeat: repeat; }
+
+/* user list */
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item, .login-dialog .login-dialog-auth-list-item {
+  background-color: #0d0d0d !important; border: 2px solid #9e0000 !important; box-shadow: none !important; padding: 9px; }
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:hover, .login-dialog .login-dialog-auth-list-item:hover { background-color: #2a0808 !important; border-color: #f05a5a !important; }
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus, .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected,
+.login-dialog .login-dialog-auth-list-item:focus { background-color: #620505 !important; border-color: #f05a5a !important; }
+.login-dialog .user-widget .user-widget-label { color: #fff1f1 !important; }
+.login-dialog .user-widget .user-icon { background-color: #1a0303 !important; border: 2px solid #9e0000 !important; box-shadow: none !important; }
+.login-dialog .user-widget .user-icon StIcon { color: #f05a5a !important; background-color: transparent !important; }
+.login-dialog .user-widget.vertical .user-icon { icon-size: 128px; }
+.login-dialog-not-listed-button { background-color: transparent !important; box-shadow: none !important; }
+.login-dialog-not-listed-button:hover, .login-dialog-not-listed-button:focus { background-color: #620505 !important; }
+
+/* password */
+.login-dialog .login-dialog-prompt-entry { background-color: #000000 !important; color: #fff1f1 !important; caret-color: #f05a5a; selection-background-color: #9e0000 !important;
+  border: 2px solid #9e0000 !important; box-shadow: none !important; }
+.login-dialog .login-dialog-prompt-entry:focus { border-color: #f05a5a !important; }
+.login-dialog .login-dialog-prompt-entry StLabel.hint-text { color: #b45a5a !important; }
+.login-dialog-message, .login-dialog-message-hint { color: #f05a5a !important; }
+.login-dialog-message-warning, .login-dialog .caps-lock-warning-label { color: #ffb000 !important; }
+.login-dialog-banner-view .login-dialog-banner { color: #f05a5a !important; text-align: center; }
+
+/* buttons */
+.login-dialog-button.cancel-button, .login-dialog-button.switch-user-button, .login-dialog-button.login-dialog-session-list-button, .button, .icon-button, .modal-dialog-linked-button {
+  background-color: #0d0d0d !important; border: 2px solid #9e0000 !important; box-shadow: none !important; }
+.login-dialog-button.cancel-button:hover, .login-dialog-button.switch-user-button:hover, .login-dialog-button.login-dialog-session-list-button:hover, .button:hover, .icon-button:hover, .modal-dialog-linked-button:hover,
+.login-dialog-button.cancel-button:focus, .login-dialog-button.switch-user-button:focus, .login-dialog-button.login-dialog-session-list-button:focus, .button:focus, .icon-button:focus, .modal-dialog-linked-button:focus,
+.login-dialog-button.login-dialog-session-list-button:checked { background-color: #620505 !important; border-color: #f05a5a !important; }
+
+/* top bar, menus, dialogs */
+#panel, #panel.login-screen { background-color: #0d0d0d !important; border-bottom: 2px solid #9e0000; }
+#panel .panel-button, #panel.login-screen .panel-button { box-shadow: none !important; border: none !important; background-color: transparent !important; padding: 0 9px; }
+#panel .panel-button .clock, #panel.login-screen .panel-button.clock-display .clock { box-shadow: none !important; background-color: transparent !important; color: #fff1f1 !important; }
+#panel .panel-button:hover, #panel .panel-button:active, #panel .panel-button:focus, #panel .panel-button:checked { background-color: #620505 !important; }
+.popup-menu-content, .candidate-popup-content, .quick-toggle-menu, .modal-dialog, .osd-window, .calendar, .message { background-color: #0d0d0d !important; box-shadow: none !important; border: 2px solid #9e0000 !important; }
+.calendar, .message { border: none !important; }
+.popup-menu-item { box-shadow: none !important; background-color: transparent !important; }
+.popup-menu-item:hover, .popup-menu-item:focus, .popup-menu-item:selected { background-color: #e04040 !important; }
+.quick-toggle { background-color: #1a0303 !important; box-shadow: none !important; border: 2px solid #620505 !important; }
+.quick-toggle:hover, .quick-toggle:focus { background-color: #2a0808 !important; border-color: #f05a5a !important; }
+.quick-toggle:checked { background-color: #e04040 !important; border-color: #e04040 !important; }
+.quick-toggle:checked:hover, .quick-toggle:checked:focus { background-color: #f05a5a !important; border-color: #fff1f1 !important; }
+.quick-toggle-arrow { background-color: transparent !important; box-shadow: none !important; }
+.slider { -barlevel-background-color: #240606 !important; -barlevel-active-background-color: #d21e1e !important; color: #f05a5a !important; }
+.calendar .calendar-day { background-color: transparent !important; box-shadow: none !important; }
+.calendar .calendar-day.calendar-today { background-color: #e04040 !important; }
+/* windows: power off, network password, confirmation */
+.modal-dialog StEntry, StEntry { background-color: #000000 !important; border: 2px solid #9e0000 !important; box-shadow: none !important; }
+.modal-dialog StEntry:focus, StEntry:focus { border-color: #f05a5a !important; }
+.modal-dialog .modal-dialog-button, .modal-dialog .modal-dialog-button-box StButton, .modal-dialog-button-box .modal-dialog-button { background-color: #1a0303 !important; border: 2px solid #9e0000 !important; box-shadow: none !important; }
+.modal-dialog .modal-dialog-button:hover, .modal-dialog .modal-dialog-button:focus, .modal-dialog .modal-dialog-button-box StButton:hover, .modal-dialog .modal-dialog-button-box StButton:focus,
+.modal-dialog-button-box .modal-dialog-button:hover, .modal-dialog-button-box .modal-dialog-button:focus { background-color: #620505 !important; border-color: #f05a5a !important; }
+.modal-dialog .user-icon { border: 2px solid #9e0000 !important; box-shadow: none !important; }
+/* black signs on every bright plate */
+.quick-toggle:checked, .quick-toggle:checked StLabel, .quick-toggle:checked StIcon, .quick-toggle:checked .quick-toggle-title, .quick-toggle:checked .quick-toggle-subtitle, .quick-toggle:checked .quick-toggle-icon,
+.popup-menu-item:hover, .popup-menu-item:hover StLabel, .popup-menu-item:hover StIcon, .popup-menu-item:focus, .popup-menu-item:focus StLabel, .popup-menu-item:focus StIcon,
+.popup-menu-item:selected, .popup-menu-item:selected StLabel, .popup-menu-item:selected StIcon,
+.calendar .calendar-day.calendar-today, .calendar .calendar-day.calendar-today StLabel { color: #000000 !important; }

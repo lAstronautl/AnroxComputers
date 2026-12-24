@@ -1,0 +1,6 @@
+#!/bin/bash
+# Gapless background hum: the raw loop is fed to one pw-cat stream again and again. $1 is the volume (0..1).
+# pw-cat replaces this script, so stopping the process stops the sound and the feeder dies of SIGPIPE.
+root=${ANROX_ROOT:-$(dirname "$(dirname "$(readlink -f "$0")")")}
+exec pw-cat -p -a --format s16 --rate 44100 --channels 1 --volume "${1:-0.2}" ${ANROX_SINK:+--target "$ANROX_SINK"} - \
+    < <(while cat "$root/sounds/loop.raw" 2>/dev/null; do :; done)

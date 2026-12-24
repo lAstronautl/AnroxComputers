@@ -1,0 +1,11 @@
+# ANROX OS look of the login screen (package anrox-desktop)
+[org/gnome/login-screen]
+logo='/usr/share/anrox-desktop/gdm/logo.png'
+banner-message-enable=true
+banner-message-text='ANROX OS // ЗАКРЫТАЯ КОРПОРАТИВНАЯ СЕТЬ'
+
+[org/gnome/desktop/interface]
+font-name='Terminus (TTF) 12'
+cursor-theme='Anrox'
+accent-color='red'
+color-scheme='prefer-dark'

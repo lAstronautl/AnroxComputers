@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.wav binary
+*.raw binary
+root/usr/share/icons/Anrox/cursors/* binary

@@ -1,0 +1,53 @@
+#!/bin/bash
+# Entry point of the ANROX OS session (display manager -> labwc -> Quickshell).
+ANROX_ROOT=$(dirname "$(dirname "$(readlink -f "$0")")")
+export ANROX_ROOT
+export PATH="$ANROX_ROOT/bin:$PATH:/usr/local/bin"
+# overlay: red folders for programs that use the Adwaita icons (GTK 4 prefers the last directory, others the first)
+export XDG_DATA_DIRS="$ANROX_ROOT/overlay:$(dirname "$ANROX_ROOT"):${XDG_DATA_DIRS:-/usr/local/share:/usr/share}:$ANROX_ROOT/overlay"
+
+export XDG_CURRENT_DESKTOP=Anrox:wlroots XDG_SESSION_DESKTOP=anrox XDG_SESSION_TYPE=wayland
+export XCURSOR_THEME=Anrox XCURSOR_SIZE=24 XCURSOR_PATH="$(dirname "$ANROX_ROOT")/icons:$HOME/.local/share/icons:$HOME/.icons:/usr/share/icons"
+export GTK_THEME=Anrox ADW_DEBUG_COLOR_SCHEME=prefer-dark
+# square corners everywhere: programs may round their own parts, and only the user's gtk.css outranks them. The line added there
+# points to a resource that exists through this variable alone, so other desktops see nothing of it.
+export G_RESOURCE_OVERLAYS="/anrox=$ANROX_ROOT/gtk${G_RESOURCE_OVERLAYS:+:$G_RESOURCE_OVERLAYS}"
+square='@import url("resource:///anrox/square.css");'
+for v in 3.0 4.0; do
+    css="${XDG_CONFIG_HOME:-$HOME/.config}/gtk-$v/gtk.css"
+    grep -qsF "$square" "$css" && continue
+    mkdir -p "${css%/*}"
+    if [ -s "$css" ]; then sed -i "1i $square" "$css"; else echo "$square" >"$css"; fi
+done
+export MOZ_ENABLE_WAYLAND=1 _JAVA_AWT_WM_NONREPARENTING=1
+
+# keyboard layouts come from the system settings; the Scroll Lock LED option lets the panel show the active one
+if [ -r /etc/default/keyboard ]; then
+    . /etc/default/keyboard
+    export XKB_DEFAULT_MODEL="${XKBMODEL:-pc105}" XKB_DEFAULT_LAYOUT="${XKBLAYOUT:-us,ru}" XKB_DEFAULT_VARIANT="$XKBVARIANT"
+    export XKB_DEFAULT_OPTIONS="${XKBOPTIONS:-grp:alt_shift_toggle}"
+    case "$XKB_DEFAULT_OPTIONS" in *grp_led:*) ;; *) XKB_DEFAULT_OPTIONS="$XKB_DEFAULT_OPTIONS,grp_led:scroll" ;; esac
+fi
+
+config="${XDG_CONFIG_HOME:-$HOME/.config}/anrox"
+mkdir -p "$config"
+if [ -f "$config/labwc/rc.xml" ]; then labwc_dir="$config/labwc"; else labwc_dir="$ANROX_ROOT/labwc"; fi
+
+# Programs started by D-Bus or systemd need the look too. It is taken back afterwards: the user manager can outlive
+# this session, and the next GNOME login must not inherit it.
+look="GTK_THEME ADW_DEBUG_COLOR_SCHEME XCURSOR_THEME XCURSOR_PATH XDG_DATA_DIRS MOZ_ENABLE_WAYLAND ANROX_ROOT G_RESOURCE_OVERLAYS"
+old_data_dirs=$(systemctl --user show-environment 2>/dev/null | sed -n 's/^XDG_DATA_DIRS=//p')
+if [ -n "$ANROX_TEST" ]; then dbus-update-activation-environment $look
+else dbus-update-activation-environment --systemd $look; fi
+
+labwc -C "$labwc_dir" "$@"
+status=$?
+
+if [ -z "$ANROX_TEST" ]; then
+    systemctl --user unset-environment $look
+    [ -n "$old_data_dirs" ] && systemctl --user set-environment "XDG_DATA_DIRS=$old_data_dirs"
+    # the D-Bus daemon cannot forget a variable, only blank it; an empty theme means the default one
+    GTK_THEME= ADW_DEBUG_COLOR_SCHEME=default XCURSOR_THEME= XCURSOR_PATH= G_RESOURCE_OVERLAYS= XDG_DATA_DIRS="$old_data_dirs" \
+        dbus-update-activation-environment GTK_THEME ADW_DEBUG_COLOR_SCHEME XCURSOR_THEME XCURSOR_PATH XDG_DATA_DIRS G_RESOURCE_OVERLAYS
+fi
+exit $status

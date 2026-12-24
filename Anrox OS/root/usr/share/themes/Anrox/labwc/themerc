@@ -1,0 +1,54 @@
+# ANROX OS: colours of the site's «АнКо» / console theme
+border.width: 2
+window.titlebar.padding.width: 4
+window.titlebar.padding.height: 1
+
+window.active.border.color: #9e0000
+window.inactive.border.color: #3a1414
+window.active.title.bg.color: #620505
+window.inactive.title.bg.color: #0d0d0d
+window.active.label.text.color: #fff1f1
+window.inactive.label.text.color: #b45a5a
+window.label.text.justify: left
+window.active.indicator.toggled-keybind.color: #ffb000
+
+window.button.width: 24
+window.button.height: 22
+window.button.spacing: 2
+window.button.hover.bg.corner-radius: 0
+window.active.button.unpressed.image.color: #f05a5a
+window.inactive.button.unpressed.image.color: #5a2323
+window.active.button.close.unpressed.image.color: #fff1f1
+
+menu.width.min: 180
+menu.width.max: 320
+menu.border.width: 2
+menu.border.color: #9e0000
+menu.items.bg.color: #050000
+menu.items.text.color: #ff6b6b
+menu.items.active.bg.color: #9e0000
+menu.items.active.text.color: #ffffff
+menu.items.padding.x: 10
+menu.items.padding.y: 5
+menu.separator.color: #3a1414
+menu.title.bg.color: #620505
+menu.title.text.color: #ffffff
+
+osd.bg.color: #050000
+osd.border.color: #9e0000
+osd.border.width: 2
+osd.label.text.color: #ff6b6b
+osd.window-switcher.width: 640
+osd.window-switcher.padding: 8
+osd.window-switcher.item.padding.x: 10
+osd.window-switcher.item.padding.y: 4
+osd.window-switcher.item.active.border.width: 2
+osd.window-switcher.preview.border.width: 2
+osd.window-switcher.preview.border.color: #f05a5a,#050000,#f05a5a
+
+snapping.overlay.region.bg.color: #9e000050
+snapping.overlay.edge.bg.color: #9e000050
+snapping.overlay.region.border.width: 2
+snapping.overlay.edge.border.width: 2
+snapping.overlay.region.border.color: #f05a5a,#050000,#f05a5a
+snapping.overlay.edge.border.color: #f05a5a,#050000,#f05a5a

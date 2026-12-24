@@ -1,0 +1,8 @@
+# started by labwc once the compositor is up
+anrox-shell &
+
+if [ -z "$ANROX_TEST" ]; then
+    command -v lxqt-policykit-agent >/dev/null && lxqt-policykit-agent &
+    # lock before the machine goes to sleep
+    command -v swayidle >/dev/null && swayidle -w before-sleep 'anrox-ctl lock' &
+fi

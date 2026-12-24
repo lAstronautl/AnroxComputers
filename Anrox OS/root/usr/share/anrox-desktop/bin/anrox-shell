@@ -1,0 +1,16 @@
+#!/bin/bash
+# Keeps the shell alive: a crash brings it back without the boot screen, a clean exit does not.
+export ANROX_BOOT=1
+fails=0
+while :; do
+    started=$SECONDS
+    qs -p "$ANROX_ROOT/shell" && [ ! -e "$XDG_RUNTIME_DIR/anrox-restart" ] && break
+    [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ] || break     # the session is over
+    rm -f "$XDG_RUNTIME_DIR/anrox-restart"
+    export ANROX_BOOT=0
+    if [ $((SECONDS - started)) -lt 5 ]; then fails=$((fails + 1)); else fails=0; fi
+    if [ $fails -ge 5 ]; then
+        exec anrox-term -e sh -c 'echo "Оболочка ANROX OS не запускается. Журнал: qs -p $ANROX_ROOT/shell log"; exec "${SHELL:-sh}"'
+    fi
+    sleep 0.5
+done
