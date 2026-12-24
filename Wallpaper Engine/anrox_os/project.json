@@ -1,0 +1,303 @@
+{
+  "title": "ANROX OS",
+  "description": "Эмблема АнКо, ток по красной клетке от клика, помехи и гул старой машины. Всё настраивается.",
+  "file": "index.html",
+  "preview": "preview.gif",
+  "type": "web",
+  "visibility": "private",
+  "tags": [
+    "Technology"
+  ],
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "background": {
+        "order": 1,
+        "text": "Фон",
+        "type": "combo",
+        "value": "grid",
+        "options": [
+          {
+            "label": "1. Лого",
+            "value": "logo"
+          },
+          {
+            "label": "2. Лого + ANROX OS",
+            "value": "name"
+          },
+          {
+            "label": "3. Лого + ANROX OS + красная клетка",
+            "value": "grid"
+          }
+        ]
+      },
+      "logosize": {
+        "order": 2,
+        "text": "Размер логотипа, %",
+        "type": "slider",
+        "value": 100,
+        "min": 40,
+        "max": 150,
+        "editable": true
+      },
+      "gridlight": {
+        "order": 3,
+        "text": "Яркость клетки, %",
+        "type": "slider",
+        "value": 100,
+        "min": 20,
+        "max": 300,
+        "editable": true,
+        "condition": "background.value == 'grid'"
+      },
+      "cell": {
+        "order": 4,
+        "text": "Размер клетки, px",
+        "type": "slider",
+        "value": 40,
+        "min": 20,
+        "max": 120,
+        "editable": true
+      },
+      "h1": {
+        "order": 10,
+        "text": "<br/><b>ПОМЕХИ</b>",
+        "type": "text"
+      },
+      "noise": {
+        "order": 11,
+        "text": "Включить помехи",
+        "type": "bool",
+        "value": true
+      },
+      "noiserate": {
+        "order": 12,
+        "text": "Частота, раз в минуту",
+        "type": "slider",
+        "value": 12,
+        "min": 1,
+        "max": 120,
+        "editable": true,
+        "condition": "noise.value"
+      },
+      "noisesize": {
+        "order": 13,
+        "text": "Размер, %",
+        "type": "slider",
+        "value": 30,
+        "min": 1,
+        "max": 100,
+        "editable": true,
+        "condition": "noise.value"
+      },
+      "noisefrom": {
+        "order": 14,
+        "text": "Откуда идут",
+        "type": "combo",
+        "value": "random",
+        "options": [
+          {
+            "label": "Случайно по экрану",
+            "value": "random"
+          },
+          {
+            "label": "Сверху вниз",
+            "value": "top"
+          },
+          {
+            "label": "Снизу вверх",
+            "value": "bottom"
+          },
+          {
+            "label": "Слева направо",
+            "value": "left"
+          },
+          {
+            "label": "Справа налево",
+            "value": "right"
+          },
+          {
+            "label": "Из центра",
+            "value": "center"
+          },
+          {
+            "label": "От курсора",
+            "value": "cursor"
+          },
+          {
+            "label": "Каждый раз с новой стороны",
+            "value": "any"
+          }
+        ],
+        "condition": "noise.value"
+      },
+      "noisekind": {
+        "order": 15,
+        "text": "Вид",
+        "type": "combo",
+        "value": "both",
+        "options": [
+          {
+            "label": "Сдвиг картинки",
+            "value": "shift"
+          },
+          {
+            "label": "Рябь",
+            "value": "static"
+          },
+          {
+            "label": "Сдвиг и рябь",
+            "value": "both"
+          }
+        ],
+        "condition": "noise.value"
+      },
+      "noisepower": {
+        "order": 16,
+        "text": "Сила, %",
+        "type": "slider",
+        "value": 60,
+        "min": 5,
+        "max": 100,
+        "editable": true,
+        "condition": "noise.value"
+      },
+      "noisetime": {
+        "order": 17,
+        "text": "Длительность, мс",
+        "type": "slider",
+        "value": 450,
+        "min": 80,
+        "max": 3000,
+        "editable": true,
+        "condition": "noise.value"
+      },
+      "h2": {
+        "order": 20,
+        "text": "<br/><b>ТОК ПО СЕТКЕ</b>",
+        "type": "text"
+      },
+      "current": {
+        "order": 21,
+        "text": "Включить ток",
+        "type": "bool",
+        "value": true
+      },
+      "onclick": {
+        "order": 22,
+        "text": "Запускать от клика",
+        "type": "bool",
+        "value": true,
+        "condition": "current.value"
+      },
+      "clickcount": {
+        "order": 23,
+        "text": "Разрядов за клик",
+        "type": "slider",
+        "value": 8,
+        "min": 1,
+        "max": 30,
+        "editable": true,
+        "condition": "current.value && onclick.value"
+      },
+      "idlerate": {
+        "order": 24,
+        "text": "Сам по себе, раз в минуту (0 — нет)",
+        "type": "slider",
+        "value": 20,
+        "min": 0,
+        "max": 200,
+        "editable": true,
+        "condition": "current.value"
+      },
+      "speed": {
+        "order": 25,
+        "text": "Скорость, клеток в секунду",
+        "type": "slider",
+        "value": 22,
+        "min": 3,
+        "max": 80,
+        "editable": true,
+        "condition": "current.value"
+      },
+      "smooth": {
+        "order": 26,
+        "text": "Плавность, % (0 — рывками)",
+        "type": "slider",
+        "value": 70,
+        "min": 0,
+        "max": 100,
+        "editable": true,
+        "condition": "current.value"
+      },
+      "reach": {
+        "order": 27,
+        "text": "Дальность, клеток",
+        "type": "slider",
+        "value": 18,
+        "min": 3,
+        "max": 80,
+        "editable": true,
+        "condition": "current.value"
+      },
+      "tail": {
+        "order": 28,
+        "text": "Длина следа, клеток",
+        "type": "slider",
+        "value": 7,
+        "min": 1,
+        "max": 30,
+        "editable": true,
+        "condition": "current.value"
+      },
+      "thick": {
+        "order": 29,
+        "text": "Толщина, px",
+        "type": "slider",
+        "value": 2,
+        "min": 1,
+        "max": 8,
+        "editable": true,
+        "condition": "current.value"
+      },
+      "branch": {
+        "order": 30,
+        "text": "Ветвление, %",
+        "type": "slider",
+        "value": 12,
+        "min": 0,
+        "max": 50,
+        "editable": true,
+        "condition": "current.value"
+      },
+      "schemecolor": {
+        "order": 31,
+        "text": "Цвет тока",
+        "type": "color",
+        "value": "0.91 0.13 0.13",
+        "condition": "current.value"
+      },
+      "h3": {
+        "order": 41,
+        "text": "<br/><b>ЗВУК</b>",
+        "type": "text"
+      },
+      "sound": {
+        "order": 42,
+        "text": "Фоновый гул машины",
+        "type": "bool",
+        "value": true
+      },
+      "volume": {
+        "order": 43,
+        "text": "Громкость, %",
+        "type": "slider",
+        "value": 30,
+        "min": 0,
+        "max": 100,
+        "editable": true,
+        "condition": "sound.value"
+      }
+    }
+  }
+}
