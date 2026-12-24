@@ -5,4 +5,5 @@
 
 | Папка | Что это |
 | --- | --- |
-| [Anrox OS](Anrox%20OS) | Графическая оболочка (рабочий стол) для Debian 13 |
+| [Anrox OS](Anrox%20OS) | Графическая оболочка для Debian 13 |
+| [Wallpapers](Wallpapers) | Обои Anrox OS |
