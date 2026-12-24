@@ -9,3 +9,4 @@
 | [Wallpapers](Wallpapers) | Обои Anrox OS |
 | [Wallpaper Engine](Wallpaper%20Engine) | Живые обои: ток по клетке от кликов, помехи и гул, всё настраивается |
 | [Console](Console) | Корпоративная консоль в терминале Windows: команда `anrox` |
+| [Aseprite Theme](Aseprite%20Theme) | Тема для Aseprite |
