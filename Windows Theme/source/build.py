@@ -142,7 +142,7 @@ for s in (16, 24, 32, 48, 64, 256):
 banner = [re.sub(r'\$\w+', '', l) for l in (APP / 'bin/anrox-banner').read_text(encoding='utf8').split('<<L\n')[1].split('\nL\n')[0].split('\n')]
 (F / 'banner.txt').write_text('\n'.join(banner) + '\n', encoding='utf8', newline='\r\n')
 (F / 'wallpapers').mkdir()
-for d in WALLS.iterdir():
+for d in filter(Path.is_dir, WALLS.iterdir()):
     shutil.copy(d / 'logo-name.png', F / 'wallpapers' / f'{d.name}.png')
     if (d / 'lock.png').exists(): shutil.copy(d / 'lock.png', F / 'wallpapers' / f'lock-{d.name}.png')
 shutil.copy(WALLS / '3840x2160/logo-name.png', F / 'wallpaper.png')
