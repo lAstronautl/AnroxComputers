@@ -1,0 +1,76 @@
+{
+  "title": "ANROX OS: заставка",
+  "description": "Заставка АнКо для бездействия: сборка логотипа и терминал, который ведёт журнал сам.",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "type": "web",
+  "visibility": "private",
+  "tags": [
+    "Technology"
+  ],
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "scene": {
+        "order": 1,
+        "text": "Что показывать",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          {
+            "label": "По очереди",
+            "value": "auto"
+          },
+          {
+            "label": "1. Сборка",
+            "value": "build"
+          },
+          {
+            "label": "2. Терминал сошёл с ума",
+            "value": "term"
+          }
+        ]
+      },
+      "minutes": {
+        "order": 2,
+        "text": "Менять каждые, минут",
+        "type": "slider",
+        "value": 5,
+        "min": 1,
+        "max": 30,
+        "condition": "scene.value == 'auto'"
+      },
+      "clock": {
+        "order": 5,
+        "text": "Показывать время",
+        "type": "bool",
+        "value": true
+      },
+      "noise": {
+        "order": 6,
+        "text": "Помехи, %",
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 300
+      },
+      "lines": {
+        "order": 7,
+        "text": "Строки монитора, %",
+        "type": "slider",
+        "value": 35,
+        "min": 0,
+        "max": 80
+      },
+      "pause": {
+        "order": 3,
+        "text": "Терминал: секунд между сообщениями",
+        "type": "slider",
+        "value": 60,
+        "min": 5,
+        "max": 300,
+        "condition": "scene.value == 'term' || scene.value == 'auto'"
+      }
+    }
+  }
+}
